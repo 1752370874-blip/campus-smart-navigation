@@ -3,59 +3,117 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>全国高校目录检索 · 下载</title>
-<meta name="description" content="全国普通高等学校目录检索（教育部 2,952 所名单 + 无标记全国底图），Python + Streamlit">
-<style>
-  :root { --ink:#12161c; --sub:#5b6573; --line:#e3e7ee; --bg:#fafbfd; --accent:#1f5fd0; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink);
-    font:16px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",system-ui,sans-serif; }
-  .wrap { max-width:820px; margin:0 auto; padding:64px 24px 72px; }
-  h1 { font-size:34px; letter-spacing:-.5px; margin:0 0 6px; }
-  .tag { color:var(--sub); margin:0 0 4px; font-size:17px; }
-  .sub { color:var(--sub); font-size:14.5px; margin:0; }
-  .bar { height:3px; width:52px; background:var(--accent); margin:26px 0 30px; }
-  .ver { font-size:14px; color:var(--sub); margin-bottom:16px; }
-  .ver b { color:var(--ink); }
-  .dl { display:flex; align-items:center; gap:14px; padding:16px 18px; margin-bottom:12px;
-    background:#fff; border:1px solid var(--line); border-radius:10px;
-    text-decoration:none; color:inherit; transition:.15s; }
-  .dl:hover { border-color:var(--accent); transform:translateY(-1px);
-    box-shadow:0 6px 18px rgba(31,95,208,.10); }
-  .ext { flex:0 0 auto; font-size:11px; font-weight:700; letter-spacing:.06em;
-    text-transform:uppercase; color:var(--accent); border:1px solid currentColor;
-    border-radius:4px; padding:2px 6px; }
-  .fname { flex:1 1 auto; font-family:ui-monospace,Consolas,monospace; font-size:14px;
-    word-break:break-all; }
-  .fsize { flex:0 0 auto; color:var(--sub); font-size:13px; }
-  .go { flex:0 0 auto; color:var(--accent); font-size:14px; font-weight:600; }
-  .empty { color:var(--sub); background:#fff; border:1px dashed var(--line);
-    border-radius:10px; padding:22px; text-align:center; }
-  .links { margin-top:28px; font-size:14.5px; }
-  .links a { color:var(--accent); text-decoration:none; margin-right:20px; }
-  .links a:hover { text-decoration:underline; }
-  footer { margin-top:46px; padding-top:18px; border-top:1px solid var(--line);
-    color:var(--sub); font-size:13px; }
-  footer a { color:var(--sub); }
-</style>
+<title>全国普通高等学校目录 · 2,952 所</title>
+<meta name="description" content="教育部《全国普通高等学校名单》2,952 所高校的可检索目录：按校名、省份、城市、主管部门与办学层次筛选。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f5f8b'/><text x='50' y='70' font-size='54' text-anchor='middle' fill='%23fff' font-family='sans-serif'>校</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <div class="wrap">
-    <h1>全国高校目录检索</h1>
-    <p class="tag">全国普通高等学校目录检索（教育部 2,952 所名单 + 无标记全国底图），Python + Streamlit</p>
-    
-    <div class="bar"></div>
-    <div class="ver">当前暂无公开构建产物</div>
-      <p class="empty">本项目已闭源，不提供公开下载与源代码。</p>
-    <div class="links">
-      <a href="https://github.com/1752370874-blip/campus-smart-navigation/releases">全部版本</a>
-      <a href="https://github.com/1752370874-blip/campus-smart-navigation">仓库主页</a>
-      <a href="./LICENSE">许可协议</a>
-    </div>
-    <footer>
-      本软件为闭源专有软件，仅许可免费下载与使用，禁止复制、修改、再分发及商业使用。<br>
-      © 2026 1752370874-blip（岁月在天河）。保留所有权利。
-    </footer>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="./"><span class="mark">校</span>全国高校目录</a>
+    <span class="cutoff">数据截止 2026-06-17</span>
+    <nav>
+      <a href="#browse">检索</a>
+      <a href="#dist">省份分布</a>
+      <a href="#about">关于数据</a>
+    </nav>
   </div>
+</header>
+
+<main>
+<div class="hero wrap">
+  <h1>2,952 所高校，<br>一张能查的目录。</h1>
+  <p class="sub">教育部《全国普通高等学校名单》全量收录，按校名、省份、城市、主管部门和办学层次检索。不含港澳台，不含校区与地址坐标。</p>
+  <div class="stats">
+    <div class="stat"><b>2,952</b><span>学校总数</span></div>
+    <div class="stat"><b>1,412</b><span>本科</span></div>
+    <div class="stat"><b>1,540</b><span>专科（高职）</span></div>
+    <div class="stat"><b>31</b><span>省级行政区</span></div>
+  </div>
+</div>
+
+<section id="browse">
+  <div class="wrap">
+    <div class="toolbar">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="搜校名、城市或主管部门，例如「师范」「郑州」" autocomplete="off">
+      </label>
+      <select id="prov" aria-label="省份"><option value="">全部省份</option></select>
+      <select id="level" aria-label="层次">
+        <option value="">全部层次</option>
+        <option value="本科">本科</option>
+        <option value="专科">专科（高职）</option>
+      </select>
+      <button id="reset" class="ghost">重置</button>
+    </div>
+
+    <div class="resultbar">
+      <span id="count">—</span>
+      <span class="hint">点击行末「地图」用 OpenStreetMap 检索该校所在城市</span>
+    </div>
+
+    <div class="tablewrap">
+      <table id="tbl">
+        <thead>
+          <tr>
+            <th>学校</th><th class="c-prov">省份</th><th class="c-city">城市</th>
+            <th class="c-auth">主管部门</th><th class="c-level">层次</th><th class="c-map"></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" class="empty" hidden>没有匹配的学校，换个关键词试试。</p>
+    </div>
+
+    <div class="more">
+      <button id="more" class="ghost">显示更多</button>
+      <span id="progress"></span>
+    </div>
+  </div>
+</section>
+
+<section id="dist" class="dist">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>高校最多的十个省份</h2>
+      <p>按学校数量排序，右侧数字为该省总数，小字为本科占比。</p>
+    </div>
+    <ul class="bars" id="bars"></ul>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>关于这份数据</h2>
+      <p>目录由教育部《全国普通高等学校名单》附件生成，统计截止 <b>2026-06-17</b>，共 <b>2,952</b> 所，包含本科与高职（专科）。教育部说明该名单不含港澳台地区学校。</p>
+      <p>本页只做目录检索：<b>不提供校址坐标、校区划分或路线</b>。名单本身只有学校名称、所在地与办学层次，把城市中心或第三方坐标当作"校园位置"会误导，所以这里不画点。需要看具体位置，点行末的「地图」跳转到 OpenStreetMap 自行检索。</p>
+      <p>数据为公开发布的名单，若与教育部原件不一致，以原件为准。</p>
+    </div>
+    <div class="side">
+      <h3>字段说明</h3>
+      <dl>
+        <dt>学校</dt><dd>教育部名单中的标准校名</dd>
+        <dt>省份 / 城市</dt><dd>学校所在地（地级市）</dd>
+        <dt>主管部门</dt><dd>举办者或主管单位</dd>
+        <dt>层次</dt><dd>本科 / 专科（高职）</dd>
+      </dl>
+      <p class="srcline">来源：<a href="https://www.moe.gov.cn/jyb_xxgk/s5743/s5744/202606/t20260618_1441074.html" target="_blank" rel="noopener">教育部全国高等学校名单</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap fbar">
+    <span>全国普通高等学校目录 · 2,952 所</span>
+    <span><a href="https://github.com/1752370874-blip/campus-smart-navigation">仓库</a> · <a href="LICENSE">许可协议</a> · <a href="#browse">回到检索</a></span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
 </body>
 </html>
